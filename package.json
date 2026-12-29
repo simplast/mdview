@@ -1,0 +1,28 @@
+{
+  "name": "mdview",
+  "version": "0.1.0",
+  "description": "常驻 Markdown 预览服务：左侧最近打开文件树 + 右侧实时渲染（Bun + SSE）",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "bun run src/server.ts",
+    "dev": "bun run src/server.ts",
+    "build:pick": "swiftc -O bin/mdview-pick.swift -o bin/mdview-pick",
+    "typecheck": "bunx tsc --noEmit"
+  },
+  "bin": {
+    "mdview": "bin/mdview"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.2",
+    "bun-types": "^1.4.2"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "highlight.js": "^11.12.0",
+    "marked": "^18.0.12"
+  }
+}
